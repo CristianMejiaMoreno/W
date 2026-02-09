@@ -11,11 +11,6 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('roles', function (Blueprint $table) {
-            $table->id();
-            $table->string('nombre')->unique();
-            $table->timestamps();
-        });
 
         Schema::create('tipos_documento', function (Blueprint $table) {
             $table->id();
@@ -27,7 +22,6 @@ return new class extends Migration
             $table->id();
             $table->string('nombre');
             $table->string('apellido');
-            $table->foreignId('rol_id')->constrained('roles')->restrictOnDelete();
             $table->foreignId('documento_id')->constrained('tipos_documento')->restrictOnDelete();
             $table->string('numero_documento')->unique();
             $table->date('fecha_nacimiento')->nullable();
@@ -61,7 +55,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('usuarios');
+        Schema::dropIfExists('tipos_documento');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }
