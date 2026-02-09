@@ -18,10 +18,21 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'nombre',
+        'apellido',
+        'rol_id',
+        'documento_id',
+        'numero_documento',
+        'fecha_nacimiento',
+        'telefono',
         'email',
         'password',
     ];
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(TipoDocumento::class, 'documento_id');
+    }
 
     /**
      * The attributes that should be hidden for serialization.
